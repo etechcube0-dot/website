@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LogisticCube logo">
+  <rect width="64" height="64" rx="16" fill="#0f172a"/>
+  <path d="M18 21h10.2c7.8 0 13.9 5.2 13.9 13.4 0 8.8-6.7 13.9-14.5 13.9H18V21Zm7.6 6.7v14.2h2.4c4.4 0 7.1-2.6 7.1-7.1 0-4.3-2.6-7.1-7.1-7.1h-2.4Z" fill="#f97316"/>
+  <path d="M34 41h13.2c4.2 0 7-2.6 7-6.4 0-3.5-2.3-5.9-5.7-6.3l5.5-7.3H43.8l-5.4 7.3H34v12.7Z" fill="#ffffff"/>
+</svg>

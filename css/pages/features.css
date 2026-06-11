@@ -1,0 +1,458 @@
+/* ============================================================
+           FEATURES PAGE REDESIGN — Same color palette, elevated UI
+           ============================================================ */
+
+        /* ── Hero ────────────────────────────────────────────────── */
+        .features-hero {
+            padding-top: calc(var(--nav-h) + 5rem);
+            padding-bottom: 5rem;
+            background: var(--c-slate-950);
+            position: relative;
+            overflow: hidden;
+        }
+        .features-hero-blob--1 {
+            width: 650px;
+            height: 650px;
+            background: rgba(234, 88, 12, 0.1);
+            top: -200px;
+            left: -180px;
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .features-hero-blob--2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(234, 88, 12, 0.06);
+            bottom: -150px;
+            right: -120px;
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .features-hero-inner {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: end;
+        }
+        .features-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--ff-mono);
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--c-orange-400);
+            background: rgba(234, 88, 12, 0.08);
+            border: 1px solid rgba(234, 88, 12, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
+        }
+        .features-hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--c-orange-500);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        .features-hero h1 {
+            font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 0.95;
+            color: #fff;
+        }
+        .features-hero h1 span {
+            color: var(--c-orange-500);
+        }
+        .features-hero-desc {
+            color: var(--c-slate-400);
+            font-size: 1.0625rem;
+            line-height: 1.75;
+            margin-top: 1.5rem;
+            max-width: 28rem;
+        }
+        .features-hero-stat {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            backdrop-filter: blur(12px);
+        }
+        .features-hero-stat-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        .features-hero-stat-label {
+            font-family: var(--ff-mono);
+            font-size: 0.625rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--c-slate-400);
+            margin-bottom: 0.2rem;
+        }
+        .features-hero-stat-num {
+            font-family: var(--ff-display);
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: #fff;
+            letter-spacing: -0.03em;
+        }
+
+        /* ── Offerings Grid ──────────────────────────────────────── */
+        .offerings-grid-new {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1.25rem;
+            margin-top: 5rem;
+        }
+        .offering-card-new {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 1.25rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .offering-card-new::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(234,88,12,0.4), transparent 60%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .offering-card-new:hover {
+            background: rgba(234, 88, 12, 0.08);
+            border-color: rgba(234, 88, 12, 0.25);
+            box-shadow: 0 16px 40px -16px rgba(234, 88, 12, 0.25);
+            transform: translateY(-4px);
+        }
+        .offering-card-new:hover::before {
+            opacity: 1;
+        }
+        .offering-card-new.featured {
+            background: rgba(234, 88, 12, 0.1);
+            border-color: rgba(234, 88, 12, 0.35);
+            box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.2);
+        }
+        .offering-card-new.featured:hover {
+            box-shadow: 0 20px 50px -16px rgba(234, 88, 12, 0.35);
+        }
+        .offering-card-emoji-new {
+            font-size: 2.2rem;
+            transition: transform 0.3s ease;
+            display: block;
+        }
+        .offering-card-new:hover .offering-card-emoji-new {
+            transform: scale(1.1);
+        }
+        .offering-card-text-new {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--c-slate-300);
+            line-height: 1.4;
+        }
+        .offering-card-text-new strong {
+            color: #fff;
+            display: block;
+            font-weight: 700;
+        }
+
+        /* ── Benefits Section ────────────────────────────────────── */
+        .benefits-section-new {
+            background: var(--c-slate-50);
+            border-top: 1px solid var(--c-slate-200);
+            border-bottom: 1px solid var(--c-slate-200);
+            padding: 5rem 0;
+        }
+        .benefits-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .benefits-header h2 {
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            font-weight: 900;
+            max-width: 30rem;
+        }
+        .benefits-header p {
+            color: var(--c-slate-600);
+            max-width: 24rem;
+            font-size: 1.0625rem;
+        }
+        .benefits-grid-new {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+        }
+        .benefit-card-new {
+            background: var(--c-white);
+            border: 1px solid var(--c-slate-200);
+            border-radius: 0.75rem;
+            padding: 1.5rem 1.25rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .benefit-card-new:hover {
+            border-color: var(--c-slate-900);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        .benefit-card-new::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--c-orange-600);
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 0 0 2px 2px;
+        }
+        .benefit-card-new:hover::before {
+            opacity: 1;
+        }
+        .benefit-icon-new {
+            font-size: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--c-slate-50);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: background 0.3s;
+        }
+        .benefit-card-new:hover .benefit-icon-new {
+            background: rgba(234, 88, 12, 0.08);
+        }
+        .benefit-title-new {
+            font-family: var(--ff-display);
+            font-weight: 700;
+            font-size: 0.9375rem;
+            color: var(--c-slate-900);
+            margin-bottom: 0.3rem;
+        }
+        .benefit-sub-new {
+            font-size: 0.8125rem;
+            color: var(--c-slate-500);
+            line-height: 1.5;
+        }
+
+        /* ── FAQ Section ─────────────────────────────────────────── */
+        .faq-section-new {
+            padding: 5rem 0;
+            background: var(--c-white);
+        }
+        .faq-header {
+            text-align: center;
+            max-width: 48rem;
+            margin: 0 auto 4rem;
+        }
+        .faq-kicker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            font-family: var(--ff-mono);
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--c-orange-600);
+        }
+        .faq-kicker-line {
+            width: 1.5rem;
+            height: 2px;
+            background: var(--c-orange-600);
+            border-radius: 1px;
+        }
+        .faq-cat-new {
+            margin-bottom: 3rem;
+            border: 1px solid var(--c-slate-200);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            background: var(--c-white);
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.3s;
+        }
+        .faq-cat-new:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .faq-cat-header-new {
+            padding: 1.25rem 1.5rem;
+            background: var(--c-slate-50);
+            border-bottom: 1px solid var(--c-slate-200);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .faq-cat-title-new {
+            font-family: var(--ff-display);
+            font-weight: 800;
+            font-size: 1.125rem;
+            color: var(--c-slate-900);
+        }
+        .accordion-item-new {
+            border-bottom: 1px solid var(--c-slate-100);
+        }
+        .accordion-item-new:last-child {
+            border-bottom: none;
+        }
+        .accordion-trigger-new {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            background: var(--c-white);
+            border: none;
+            cursor: pointer;
+            font-family: var(--ff-body);
+            font-weight: 600;
+            font-size: 0.9375rem;
+            color: var(--c-slate-900);
+            text-align: left;
+            transition: background 0.2s;
+            min-height: 44px;
+        }
+        .accordion-trigger-new:hover {
+            background: var(--c-slate-50);
+        }
+        .accordion-icon-new {
+            font-size: 0.75rem;
+            color: var(--c-slate-400);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+        .accordion-item-new.open .accordion-icon-new {
+            transform: rotate(180deg);
+            color: var(--c-orange-600);
+        }
+        .accordion-body-new {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .accordion-item-new.open .accordion-body-new {
+            max-height: 600px;
+        }
+        .accordion-body-new p,
+        .accordion-body-new a {
+            padding: 0 1.5rem 1.25rem;
+            font-size: 0.9375rem;
+            color: var(--c-slate-600);
+            line-height: 1.75;
+            margin: 0;
+        }
+        .accordion-body-new a {
+            display: inline-block;
+            color: var(--c-orange-600);
+            font-weight: 600;
+            text-decoration: none;
+            padding-top: 0;
+            padding-bottom: 1.25rem;
+        }
+        .accordion-body-new a:hover {
+            text-decoration: underline;
+        }
+
+        /* ── CTA Section ─────────────────────────────────────────── */
+        .cta-section-new {
+            background: var(--c-white);
+            border-top: 1px solid var(--c-slate-200);
+            padding: 4rem 0;
+        }
+        .cta-inner-new {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+        .cta-headline-new {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 900;
+            max-width: 40rem;
+            color: var(--c-slate-900);
+        }
+        .cta-buttons-new {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* ── Responsive ──────────────────────────────────────────── */
+        @media (max-width: 1023px) {
+            .features-hero-inner {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .offerings-grid-new {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .benefits-grid-new {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (max-width: 767px) {
+            .offerings-grid-new {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+            .offering-card-new {
+                padding: 1rem;
+            }
+            .benefits-grid-new {
+                grid-template-columns: 1fr;
+            }
+            .cta-inner-new {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .cta-buttons-new {
+                width: 100%;
+            }
+            .cta-buttons-new .btn {
+                flex: 1;
+                justify-content: center;
+            }
+            .features-hero-stat {
+                width: 100%;
+            }
+        }

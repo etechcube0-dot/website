@@ -1,0 +1,84 @@
+/* Homepage-specific enhancements */
+.visual-showcase {
+  padding: 3.5rem 0 0;
+}
+
+.visual-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.visual-card {
+  background: var(--c-white);
+  border: 1px solid var(--c-slate-200);
+  border-radius: 1.15rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.visual-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(234,88,12,0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.visual-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  background: var(--c-slate-100);
+}
+
+.visual-card-body {
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.visual-card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--ff-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-orange-600);
+}
+
+.visual-card h3 {
+  margin-top: 0.7rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--c-slate-900);
+}
+
+.visual-card p {
+  margin-top: 0.55rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--c-slate-600);
+}
+
+.visual-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--c-orange-600);
+}
+
+.visual-card-link:hover {
+  color: var(--c-orange-700);
+}
+
+@media (max-width: 900px) {
+  .visual-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}
